@@ -32,11 +32,11 @@ pre {
   -webkit-overflow-scrolling: touch;
 }
 
-pre code[class*="language-"] {
+pre code[data-lang] {
   -webkit-overflow-scrolling: touch;
 }
 
-pre code[class*="language-"]::before {
+pre code[data-lang]::before {
   background: black;
   border-radius: 0 0 0.25rem 0.25rem;
   color: white;
@@ -65,6 +65,7 @@ pre code[class*="language-yaml"]::before {
   color: white;
 }
 
+pre code[data-lang="shellscript"]::before,
 pre code[class*="language-shell"]::before,
 pre code[class*="language-bash"]::before,
 pre code[class*="language-sh"]::before {
@@ -105,9 +106,26 @@ pre code[class*="language-md"]::before {
   color: whitesmoke;
 }
 
+pre code[data-lang="rust"]::before,
 pre code[class*="language-rust"]::before,
 pre code[class*="language-rs"]::before {
   content: "rust";
   background: #fff8f6;
   color: #ff4647;
+}
+// Code highlighting markup since zola 0.22 (Giallo): one span per line.
+// Required by https://www.getzola.org/documentation/content/syntax-highlighting/
+.giallo-l {
+  display: inline-block;
+  min-height: 1lh;
+  width: 100%;
+}
+.giallo-ln {
+  display: inline-block;
+  user-select: none;
+  margin-right: 0.4em;
+  padding: 0.4em;
+  min-width: 3ch;
+  text-align: right;
+  opacity: 0.8;
 }

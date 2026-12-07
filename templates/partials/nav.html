@@ -17,11 +17,11 @@
 
     <nav class="site-nav" aria-label="Main">
         {%- for menu in config.extra.menu %}
-            {%- set on = here is starting_with(menu.url) or (here == "/" and menu.url == "/newsletter/") %}
+            {%- set on = here is starting_with(pat=menu.url) or (here == "/" and menu.url == "/newsletter/") %}
             {%- set cta = menu.button | default(value=false) %}
         <a href={{ menu.url }}{% if on and cta %} class="on cta"{% elif on %} class="on"{% elif cta %} class="cta"{% endif %}>
-            {%- if menu.slash and menu.name is starting_with("/") -%}
-                <span class="slash">/</span>{{ menu.name | trim_start_matches(pat="/") }}
+            {%- if menu.slash and menu.name is starting_with(pat="/") -%}
+                <span class="slash">/</span>{{ menu.name | trim_start(pat="/") }}
             {%- else -%}
                 {{ menu.name }}
             {%- endif -%}
