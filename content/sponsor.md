@@ -16,7 +16,7 @@ infrastructure that Rust teams use, this is a direct line to them.
 
 - **~1,500 subscribers** on the email list — Rust developers, enthusiasts, and CTOs
 - **~4,500 followers** on <a href="https://www.linkedin.com/company/rust-trends" target="_blank">LinkedIn</a>, where every edition is also distributed
-- **6–7% click-through rate** on newsletter links
+- **~47% open rate** and **~7% click-through rate** (average of the last 8 editions)
 - Every edition also gets submitted to <a href="https://this-week-in-rust.org/" target="_blank">This Week in Rust</a> and syndicated via RSS, and stays live permanently on rust-trends.com
 - Biweekly cadence — one focused touchpoint every two weeks, not lost in a daily flood
 
