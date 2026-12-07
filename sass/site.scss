@@ -527,12 +527,7 @@ aside.related time {
 }
 
 .edition-closing__links li {
-  padding: 0.55rem 0;
-  border-top: 1px solid var(--rule);
-}
-
-.edition-closing__links li:last-child {
-  border-bottom: 1px solid var(--rule);
+  padding: 0;
 }
 
 .edition-closing__links a {
@@ -571,11 +566,6 @@ aside.related time {
   font-family: var(--header-font), sans-serif;
   font-size: 1.05rem;
   text-decoration: none;
-}
-
-.topic-links a span {
-  margin-right: 0.15em;
-  color: var(--primary-color);
 }
 
 .topic-links a:hover {

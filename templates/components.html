@@ -152,7 +152,7 @@
                 <h2 id="topic-links-title">Topics</h2>
                 <ul>
                     {% for tag in page.taxonomies.tags %}
-                        <li><a href="{{ get_taxonomy_url(kind='tags', term=tag) | safe }}"><span aria-hidden="true">/</span>{{ tag }}</a></li>
+                        <li><a href="{{ get_taxonomy_url(kind='tags', term=tag) | safe }}">{{ tag }}</a></li>
                     {% endfor %}
                 </ul>
             </nav>
