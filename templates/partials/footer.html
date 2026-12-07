@@ -2,8 +2,8 @@
    socials (config.extra.socials). No h1-h6 here, so pages keep their own heading outline. #}
 <footer class="site-footer">
     <div class="site-footer__inner">
-        <div class="site-footer__grid{% if page.extra.no_newsletter_signup %} site-footer__grid--links-only{% endif %}">
-            {% if not page.extra.no_newsletter_signup %}
+        <div class="site-footer__grid{% if page?.extra?.no_newsletter_signup %} site-footer__grid--links-only{% endif %}">
+            {% if not page?.extra?.no_newsletter_signup %}
             <div class="site-footer__signup">
                 <p class="site-footer__pitch">The Rust news that matters, <em>every two weeks</em>.</p>
                 <p class="site-footer__blurb">One email with the releases, crates and talks worth your time. No spam, unsubscribe in one click.</p>
@@ -32,7 +32,7 @@
             <span>&#169; 2022&ndash;{{ now() | date(format="%Y") }} Rust Trends. Powered by Rust and <a href="https://www.getzola.org/" rel="noopener">Zola</a>.</span>
             {% if config.extra.socials %}
             <span class="site-footer__social">
-                {% for social in config.extra.socials %}<a href="{{ social.url }}"{% if social.url is starting_with("http") %} rel="noopener"{% endif %}>{% if social.icon == "rss" %}RSS{% elif social.icon == "linkedin" %}LinkedIn{% elif social.icon == "github" %}GitHub{% else %}{{ social.name }}{% endif %}</a>{% endfor %}
+                {% for social in config.extra.socials %}<a href="{{ social.url }}"{% if social.url is starting_with(pat="http") %} rel="noopener"{% endif %}>{% if social.icon == "rss" %}RSS{% elif social.icon == "linkedin" %}LinkedIn{% elif social.icon == "github" %}GitHub{% else %}{{ social.name }}{% endif %}</a>{% endfor %}
             </span>
             {% endif %}
         </div>

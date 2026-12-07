@@ -1,11 +1,11 @@
 {#- Edition list rows (home and /newsletter/): a mono gutter with date and edition
     number on the left, title, description and read link on the right. The edition
     number is the newsletter file name (content/newsletter/N.md); posts have none. -#}
-{% macro list_posts(pages) %}
+{% component list_posts(pages) %}
     <ul>
     {%- for page in pages %}
-        {%- set file = page.relative_path | split(pat="/") | last | trim_end_matches(pat=".md") %}
-        {%- set edition = page.relative_path is starting_with("newsletter/") and file is matching("^[0-9]+$") %}
+        {%- set file = page.relative_path | split(pat="/") | last | trim_end(pat=".md") %}
+        {%- set edition = page.relative_path is starting_with(pat="newsletter/") and file is matching(pat="^[0-9]+$") %}
         <li class="list-item">
             <div class="meta">
                 {%- if page.date %}
@@ -29,12 +29,10 @@
                         {{ page.description }}
                     {% elif page.summary %}
                         {{ page.summary | safe }}&hellip;
-                    {% else %}
-                        {% set hide_read_more = true %}
                     {% endif %}
                 </div>
 
-                {% if not hide_read_more %}
+                {% if page.description or page.summary %}
                     <a class="readmore" href={{ page.permalink }} aria-label="Read more: {{ page.title }}">Read more ⟶</a>
                 {% endif %}
             </div>
@@ -42,9 +40,9 @@
 
     {% endfor -%}
     </ul>
-{% endmacro list_posts %}
+{% endcomponent list_posts %}
 
-{% macro tags(page, short=false) %}
+{% component tags(page, short=false) %}
     {%- if page.taxonomies and page.taxonomies.tags %}
         <span class="post-tags-inline">
             {%- if short %}
@@ -55,29 +53,29 @@
                 {%- set sep = "&nbsp;" -%}
             {% endif -%}
             {%- for tag in page.taxonomies.tags %}
-                <a class="post-tag" href="{{ get_taxonomy_url(kind='tags', name=tag) | safe }}">#{{ tag }}</a>
+                <a class="post-tag" href="{{ get_taxonomy_url(kind='tags', term=tag) | safe }}">#{{ tag }}</a>
                 {%- if not loop.last %}{{ sep | safe }}{% endif -%}
             {% endfor -%}
         </span>
     {% endif -%}
-{% endmacro tags %}
+{% endcomponent tags %}
 
-{% macro page_header(title) %}
+{% component page_header(title) %}
     <h1 class="page-header">
         {{ title }}<span class="primary-color dot">.</span>
     </h1>
-{% endmacro content %}
+{% endcomponent page_header %}
 
-{% macro content(page) %}
+{% component content(page, config) %}
 <main>
     <article>
         <div class="title">
             {#<h1 class="title">{{ page.title }}</h1>#}
-            {{ post_macros::page_header(title=page.title) }}
+            {{<page_header title={page.title} />}}
 
                 {#- Newsletter editions show "Edition N · date"; posts keep "Posted on date" -#}
-                {%- set file = page.relative_path | split(pat="/") | last | trim_end_matches(pat=".md") %}
-                {%- set edition = page.relative_path is starting_with("newsletter/") and file is matching("^[0-9]+$") %}
+                {%- set file = page.relative_path | split(pat="/") | last | trim_end(pat=".md") %}
+                {%- set edition = page.relative_path is starting_with(pat="newsletter/") and file is matching(pat="^[0-9]+$") %}
                 <div class="meta">
                     {% if edition %}
                         <span class="edition">Edition {{ file }}</span>{% if page.date %} &middot; <time>{{ page.date | date(format="%Y-%m-%d") }}</time>{% endif %}
@@ -141,14 +139,14 @@
             {{ page.content | safe }}
         </section>
 
-        {{ post_macros::related(page=page) }}
+        {{<related page={page} />}}
 
         {% if page.taxonomies and page.taxonomies.tags %}
             <div class="post-tags">
                 <nav class="nav tags">
                     <ul class="tags">
                         {% for tag in page.taxonomies.tags %}
-                            <li><a href={{ get_taxonomy_url(kind='tags', name=tag) | safe }}>{{ tag }}</a></li>
+                            <li><a href={{ get_taxonomy_url(kind='tags', term=tag) | safe }}>{{ tag }}</a></li>
                         {% endfor %}
                     </ul>
                 </nav>
@@ -157,11 +155,11 @@
 
     </article>
 </main>
-{% endmacro content %}
+{% endcomponent content %}
 
 {#- Up to 3 earlier or later docs that share the rarest concepts with this
     one, from data/related.json (`na knowledge export-site`). -#}
-{% macro related(page) %}
+{% component related(page) %}
     {%- set related = load_data(path="data/related.json", required=false) -%}
     {%- if related and related[page.relative_path] %}
         <aside class="related">
@@ -177,9 +175,9 @@
             </ul>
         </aside>
     {%- endif %}
-{% endmacro related %}
+{% endcomponent related %}
 
-{% macro cards_posts(pages) %}
+{% component cards_posts(pages) %}
     <div class="cards">
     {%- for page in pages %}
         <div class="card">
@@ -219,10 +217,10 @@
 
     {% endfor -%}
     </div>
-{% endmacro cards_posts %}
+{% endcomponent cards_posts %}
 
 {# Schema markup macros for SEO #}
-{% macro article_schema(page) %}
+{% component article_schema(page, config) %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -233,8 +231,8 @@
     "name": "Bob Peters",
     "url": "{{ config.base_url }}/about",
     "sameAs": [
-      "{{ config.extra.socials | filter(attribute='name', value='linkedin') | first | get(key='url') }}",
-      "{{ config.extra.socials | filter(attribute='name', value='github') | first | get(key='url') }}"
+      {% for s in config.extra.socials %}{% if s.name == "linkedin" %}"{{ s.url }}"{% endif %}{% endfor %},
+      {% for s in config.extra.socials %}{% if s.name == "github" %}"{{ s.url }}"{% endif %}{% endfor %}
     ]
   },
   "publisher": {
@@ -248,7 +246,7 @@
   },
   {% if page.date %}"datePublished": "{{ page.date | date(format='%Y-%m-%d') }}",{% endif %}
   {% if page.extra.edited %}"dateModified": "{{ page.extra.edited | date(format='%Y-%m-%d') }}",{% elif page.date %}"dateModified": "{{ page.date | date(format='%Y-%m-%d') }}",{% endif %}
-  "description": "{{ page.description | default(value=page.summary | default(value='') | striptags) }}",
+  "description": "{{ page.description or (page.summary or '') | striptags }}",
   "url": "{{ page.permalink }}",
   "mainEntityOfPage": {
     "@type": "WebPage",
@@ -259,9 +257,9 @@
   "inLanguage": "en-US"
 }
 </script>
-{% endmacro article_schema %}
+{% endcomponent article_schema %}
 
-{% macro organization_schema() %}
+{% component organization_schema(config) %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -285,15 +283,15 @@
   }
 }
 </script>
-{% endmacro organization_schema %}
+{% endcomponent organization_schema %}
 
-{% macro newsletter_schema(page) %}
+{% component newsletter_schema(page, config) %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Newsletter",
   "name": "{{ page.title }}",
-  "description": "{{ page.description | default(value=page.summary | default(value='') | striptags) }}",
+  "description": "{{ page.description or (page.summary or '') | striptags }}",
   "url": "{{ page.permalink }}",
   {% if page.date %}"datePublished": "{{ page.date | date(format='%Y-%m-%d') }}",{% endif %}
   "author": {
@@ -314,9 +312,9 @@
   }
 }
 </script>
-{% endmacro newsletter_schema %}
+{% endcomponent newsletter_schema %}
 
-{% macro breadcrumb_schema(page) %}
+{% component breadcrumb_schema(page, config) %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -365,9 +363,9 @@
   ]
 }
 </script>
-{% endmacro breadcrumb_schema %}
+{% endcomponent breadcrumb_schema %}
 
-{% macro website_schema() %}
+{% component website_schema(config) %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -387,10 +385,10 @@
   }
 }
 </script>
-{% endmacro website_schema %}
+{% endcomponent website_schema %}
 
 {# Breadcrumb navigation component #}
-{% macro breadcrumb_nav(page) %}
+{% component breadcrumb_nav(page, config) %}
 <nav class="breadcrumb" aria-label="Breadcrumb">
     <ol class="breadcrumb-list">
         <li class="breadcrumb-item">
@@ -417,4 +415,9 @@
         {% endif %}
     </ol>
 </nav>
-{% endmacro breadcrumb_nav %}
+{% endcomponent breadcrumb_nav %}
+{#- Markdown snippet from snippets/, used in content as
+    {{<include_md path="snippets/newsletter_call_to_action.md" />}} (the newsletter agent writes it). -#}
+{% component include_md(path) %}
+{{ load_data(path=path, format="plain") | markdown | safe }}
+{% endcomponent include_md %}

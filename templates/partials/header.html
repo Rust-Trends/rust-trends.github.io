@@ -1,4 +1,3 @@
-{% import "macros/macros.html" as post_macros %}
 
 <head>
     <meta charset="UTF-8">
@@ -19,9 +18,9 @@
     {# Performance hints #}
     <link rel="dns-prefetch" href="//fonts.googleapis.com">
 
-    {% if page.extra.meta %}
+    {% if page?.extra?.meta %}
          <!-- the meta data config goes here  -->
-         {% for data in page.extra.meta %}
+         {% for data in page?.extra?.meta %}
              <meta 
                  {% for key, value in data%}
                      {% if key == "property" and value == "og:title"%}
@@ -47,17 +46,17 @@
        still fits in 60 chars. Paginated listings get a page number so titles stay unique.
     #}
     {% set seo_title_explicit = false %}
-    {% if page.extra.seo_title %}
-        {% set seo_title = page.extra.seo_title %}{% set seo_title_explicit = true %}
-    {% elif page.title %}
-        {% set seo_title = page.title %}
-    {% elif section.extra.seo_title %}
-        {% set seo_title = section.extra.seo_title %}{% set seo_title_explicit = true %}
-    {% elif section.title %}
-        {% set seo_title = section.title %}
+    {% if page?.extra?.seo_title %}
+        {% set seo_title = page?.extra?.seo_title %}{% set seo_title_explicit = true %}
+    {% elif page?.title %}
+        {% set seo_title = page?.title %}
+    {% elif section?.extra?.seo_title %}
+        {% set seo_title = section?.extra?.seo_title %}{% set seo_title_explicit = true %}
+    {% elif section?.title %}
+        {% set seo_title = section?.title %}
     {% elif term %}
-        {% set seo_title = "Rust " ~ term.name ~ ": every edition and post" %}
-        {% if term.name is starting_with("Rust ") %}{% set seo_title = term.name ~ ": every edition and post" %}{% endif %}
+        {% set seo_title = "Rust " ~ term?.name ~ ": every edition and post" %}
+        {% if term?.name is starting_with(pat="Rust ") %}{% set seo_title = term?.name ~ ": every edition and post" %}{% endif %}
     {% elif taxonomy %}
         {% set seo_title = "Rust topics: the archive by subject" %}
     {% else %}
@@ -66,8 +65,8 @@
     {% if not seo_title_explicit and seo_title != config.title and seo_title | length <= 46 %}
         {% set seo_title = seo_title ~ " | " ~ config.title %}
     {% endif %}
-    {% if paginator %}{% if paginator.current_index > 1 %}
-        {% set seo_title = seo_title ~ " (Page " ~ paginator.current_index ~ ")" %}
+    {% if paginator %}{% if paginator?.current_index > 1 %}
+        {% set seo_title = seo_title ~ " (Page " ~ paginator?.current_index ~ ")" %}
     {% endif %}{% endif %}
 
     {% if current_path == "/" %}
@@ -80,7 +79,7 @@
     <title>{{ seo_title }}</title>
 
         {% if not page_has_og_title %}
-            <meta property="og:title" content="{% if page.title -%}{{ page.title }}{% elif config.title -%}{{ config.title }}{% else -%}Post{% endif -%}" />
+            <meta property="og:title" content="{% if page?.title -%}{{ page?.title }}{% elif config.title -%}{{ config.title }}{% else -%}Post{% endif -%}" />
         {% endif %}
      {% endif %}
 
@@ -88,7 +87,7 @@
      {% set kn_description = "" %}
      {% if term and not page %}
          {% set kn_topics = load_data(path="data/topics.json", required=false) %}
-         {% if kn_topics and kn_topics[term.name] %}{% set kn_description = kn_topics[term.name].blurb %}{% endif %}
+         {% if kn_topics and kn_topics[term?.name] %}{% set kn_description = kn_topics[term?.name].blurb %}{% endif %}
      {% elif taxonomy and not page %}
          {% set kn_description = "Every Rust Trends edition and post, filed by topic: async, embedded, WebAssembly, tooling, rewrites and more." %}
      {% endif %}
@@ -96,8 +95,8 @@
      {% if not page_has_og_description %}
          {% if kn_description %}
              <meta property="og:description" content="{{ kn_description }}" />
-         {% elif page.description %}
-             <meta property="og:description" content="{{ page.description }}" />
+         {% elif page?.description %}
+             <meta property="og:description" content="{{ page?.description }}" />
          {% elif config.description %}
              <meta property="og:description" content="{{ config.description }}" />
          {% endif %}
@@ -106,8 +105,8 @@
      {% if not page_has_description %}
          {% if kn_description %}
              <meta name="description" content="{{ kn_description }}" />
-         {% elif page.description %}
-             <meta name="description" content="{{ page.description }}" />
+         {% elif page?.description %}
+             <meta name="description" content="{{ page?.description }}" />
          {% elif config.description %}
              <meta name="description" content="{{ config.description }}" />
          {% endif %}
@@ -150,17 +149,7 @@
         <link href={{ get_url(path="fonts.css") }} rel="stylesheet" />
     {% endif %}
 
-    {# Analytics #}
-    {% if config.extra.analytics.enabled and config.extra.analytics.goatcounter_user %}
-        {% set user = config.extra.analytics.goatcounter_user %}
-        {% set host = config.extra.analytics.goatcounter_host | default(value="goatcounter.com") %}
 
-        <script data-goatcounter="https://{{ user }}.{{ host }}/count" async src="{{ get_url(path="js/count.js") }}"></script>
-        <noscript>
-            {# EasyList blocks '.com/count?', so we have to use '.com//count' #}
-            <img alt="" src="https://{{ user }}.{{ host }}//count?p={{ current_path }}&t={{ page.title | default(value=config.title) }}">
-        </noscript>
-    {% endif %}
 
 
     {% if config.extra.mathjax | default(value=false) %}
@@ -184,11 +173,11 @@
 
     {# Canonical URL #}
     {% if page %}
-        <link rel="canonical" href="{{ page.permalink }}" />
+        <link rel="canonical" href="{{ page?.permalink }}" />
     {% elif section %}
-        <link rel="canonical" href="{{ section.permalink }}" />
+        <link rel="canonical" href="{{ section?.permalink }}" />
     {% elif term %}
-        <link rel="canonical" href="{{ term.permalink }}" />
+        <link rel="canonical" href="{{ term?.permalink }}" />
     {% elif taxonomy %}
         <link rel="canonical" href="{{ current_url }}" />
     {% else %}
@@ -199,23 +188,23 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@rust_trends" />
     <meta name="twitter:creator" content="@bob_peters" />
-    {% if page.title %}
-        <meta name="twitter:title" content="{{ page.title }}" />
+    {% if page?.title %}
+        <meta name="twitter:title" content="{{ page?.title }}" />
     {% else %}
         <meta name="twitter:title" content="{{ config.title }}" />
     {% endif %}
     {% if kn_description %}
         <meta name="twitter:description" content="{{ kn_description }}" />
-    {% elif page.description %}
-        <meta name="twitter:description" content="{{ page.description }}" />
+    {% elif page?.description %}
+        <meta name="twitter:description" content="{{ page?.description }}" />
     {% elif config.description %}
         <meta name="twitter:description" content="{{ config.description }}" />
     {% endif %}
 
     {# Social sharing images - og:image and twitter:image #}
-    {% if page.extra.og_image %}
-        <meta property="og:image" content="{{ get_url(path=page.extra.og_image) }}" />
-        <meta name="twitter:image" content="{{ get_url(path=page.extra.og_image) }}" />
+    {% if page?.extra?.og_image %}
+        <meta property="og:image" content="{{ get_url(path=page?.extra?.og_image) }}" />
+        <meta name="twitter:image" content="{{ get_url(path=page?.extra?.og_image) }}" />
     {% else %}
         <meta property="og:image" content="{{ get_url(path='icon/favicon.ico') }}" />
         <meta name="twitter:image" content="{{ get_url(path='icon/favicon.ico') }}" />
@@ -223,21 +212,21 @@
     
     {# Open Graph enhancements #}
     <meta property="og:type" content="{% if page %}article{% else %}website{% endif %}" />
-    <meta property="og:url" content="{% if page %}{{ page.permalink }}{% else %}{{ config.base_url }}{% endif %}" />
+    <meta property="og:url" content="{% if page %}{{ page?.permalink }}{% else %}{{ config.base_url }}{% endif %}" />
     <meta property="og:site_name" content="{{ config.title }}" />
-    {% if page.date %}
-        <meta property="article:published_time" content="{{ page.date | date(format='%Y-%m-%d') }}" />
+    {% if page?.date %}
+        <meta property="article:published_time" content="{{ page?.date | date(format='%Y-%m-%d') }}" />
     {% endif %}
-    {% if page.extra.edited %}
-        <meta property="article:modified_time" content="{{ page.extra.edited | date(format='%Y-%m-%d') }}" />
+    {% if page?.extra?.edited %}
+        <meta property="article:modified_time" content="{{ page?.extra?.edited | date(format='%Y-%m-%d') }}" />
     {% endif %}
-    {% if page and 'newsletter' in page.permalink %}
+    {% if page and 'newsletter' in page?.permalink %}
         <meta property="article:section" content="Newsletter" />
-    {% elif page and 'posts' in page.permalink %}
+    {% elif page and 'posts' in page?.permalink %}
         <meta property="article:section" content="Tutorial" />
     {% endif %}
-    {% if page.taxonomies and page.taxonomies.tags %}
-        {% for tag in page.taxonomies.tags %}
+    {% if page?.taxonomies and page?.taxonomies?.tags %}
+        {% for tag in page?.taxonomies?.tags %}
             <meta property="article:tag" content="{{ tag }}" />
         {% endfor %}
     {% endif %}
@@ -252,10 +241,10 @@
     {% endif %}
 
     {# Schema.org structured data #}
-    {{ post_macros::organization_schema() }}
-    {{ post_macros::website_schema() }}
+    {{<organization_schema config={config} />}}
+    {{<website_schema config={config} />}}
     {% if page %}
-        {{ post_macros::article_schema(page=page) }}
-        {{ post_macros::breadcrumb_schema(page=page) }}
+        {{<article_schema page={page} config={config} />}}
+        {{<breadcrumb_schema page={page} config={config} />}}
     {% endif %}
 </head>

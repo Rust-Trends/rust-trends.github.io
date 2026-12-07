@@ -2,7 +2,7 @@
 
 {% block main_content %}
     {%- set topics = load_data(path="data/topics.json", required=false) -%}
-    {{ post_macros::page_header(title="Topics") }}
+    {{<page_header title={"Topics"} />}}
 
     <main class="list topics">
         <p class="topic-blurb">Every Rust Trends edition and post, filed by topic.</p>

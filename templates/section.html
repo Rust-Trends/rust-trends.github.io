@@ -3,15 +3,15 @@
 {% block main_content %}
     {# Add schema markup for homepage and main sections #}
     {% if current_path == "/" %}
-        {{ post_macros::website_schema() }}
-        {{ post_macros::organization_schema() }}
+        {{<website_schema config={config} />}}
+        {{<organization_schema config={config} />}}
     {% endif %}
 
     {% if section.extra.section_path -%}
         {% set section = get_section(path=section.extra.section_path) %}
     {% endif -%}
 
-    {{ post_macros::page_header(title=section.title) }}
+    {{<page_header title={section.title} />}}
 
     <main class="list">
         {%- if paginator %}
@@ -25,12 +25,12 @@
         {%- set is_home = current_path == "/" -%}
 
         {%- if is_home %}
-            {{ post_macros::list_posts(pages=show_pages | slice(end=home_limit)) }}
+            {{<list_posts pages={show_pages[:home_limit]} />}}
             {%- if show_pages | length > home_limit %}
             <p class="all-editions"><a href="{{ get_url(path='@/newsletter/_index.md') }}">All {{ show_pages | length }} editions ⟶</a></p>
             {%- endif %}
         {%- else %}
-            {{ post_macros::list_posts(pages=show_pages) }}
+            {{<list_posts pages={show_pages} />}}
         {%- endif %}
     </main>
 
