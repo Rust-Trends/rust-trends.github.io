@@ -428,7 +428,7 @@
 {% endcomponent include_md %}
 
 {#- End of an edition: sign-up (naming the next edition on the newest one),
-    then share, contact and sponsor links. Styles in sass/site.scss (.edition-closing). -#}
+    then share links. Styles in sass/site.scss (.edition-closing). -#}
 {% component edition_closing(page) %}
     {%- set file = page.relative_path | split(pat="/") | last | trim_end(pat=".md") %}
     {%- set nl = get_section(path="newsletter/_index.md") %}
@@ -449,8 +449,6 @@
                 <a href="https://bsky.app/intent/compose?text={{ title }}%20{{ url }}" rel="noopener">Bluesky</a>
                 <a href="https://www.reddit.com/r/rust/submit?url={{ url }}&amp;title={{ title }}" rel="noopener">Reddit</a>
                 <a href="https://news.ycombinator.com/submitlink?u={{ url }}&amp;t={{ title }}" rel="noopener">Hacker News</a></li>
-            <li>Questions or a tip for the next edition? Write to <a href="mailto:contact@rust-trends.com">contact@rust-trends.com</a>.</li>
-            <li>Want to reach Rust developers? <a href="/sponsor/">Sponsor an edition</a>.</li>
         </ul>
     </div>
 {% endcomponent edition_closing %}
