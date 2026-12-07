@@ -139,18 +139,23 @@
             {{ page.content | safe }}
         </section>
 
+        {#- Editions that end with the shared sign-off (69 and later) get the
+            sign-up, share and contact block; older editions keep their own closing. -#}
+        {% if page.content is containing(pat="edition-signoff") %}
+            {{<edition_closing page={page} />}}
+        {% endif %}
+
         {{<related page={page} />}}
 
         {% if page.taxonomies and page.taxonomies.tags %}
-            <div class="post-tags">
-                <nav class="nav tags">
-                    <ul class="tags">
-                        {% for tag in page.taxonomies.tags %}
-                            <li><a href={{ get_taxonomy_url(kind='tags', term=tag) | safe }}>{{ tag }}</a></li>
-                        {% endfor %}
-                    </ul>
-                </nav>
-            </div>
+            <nav class="topic-links" aria-labelledby="topic-links-title">
+                <h2 id="topic-links-title">Topics</h2>
+                <ul>
+                    {% for tag in page.taxonomies.tags %}
+                        <li><a href="{{ get_taxonomy_url(kind='tags', term=tag) | safe }}">{{ tag }}</a></li>
+                    {% endfor %}
+                </ul>
+            </nav>
         {% endif %}
 
     </article>
@@ -421,3 +426,29 @@
 {% component include_md(path) %}
 {{ load_data(path=path, format="plain") | markdown | safe }}
 {% endcomponent include_md %}
+
+{#- End of an edition: sign-up (naming the next edition on the newest one),
+    then share links. Styles in sass/site.scss (.edition-closing). -#}
+{% component edition_closing(page) %}
+    {%- set file = page.relative_path | split(pat="/") | last | trim_end(pat=".md") %}
+    {%- set nl = get_section(path="newsletter/_index.md") %}
+    {%- set newest = nl.pages | first %}
+    {%- if file is matching(pat="^[0-9]+$") and newest.permalink == page.permalink %}
+        {%- set lead = "Edition " ~ (file | int + 1) ~ " is next. Get it in your inbox." %}
+    {%- else %}
+        {%- set lead = "Get the next edition in your inbox." %}
+    {%- endif %}
+    {%- set blurb = "One email every two weeks with the Rust releases, crates and articles worth your time." %}
+    <div class="edition-closing" id="next-edition">
+        {% include "partials/signup_inline.html" %}
+        {%- set url = page.permalink | urlencode_strict %}
+        {%- set title = page.title | urlencode_strict %}
+        <ul class="edition-closing__links">
+            <li>Share this edition:
+                <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ url }}" rel="noopener">LinkedIn</a>
+                <a href="https://bsky.app/intent/compose?text={{ title }}%20{{ url }}" rel="noopener">Bluesky</a>
+                <a href="https://www.reddit.com/r/rust/submit?url={{ url }}&amp;title={{ title }}" rel="noopener">Reddit</a>
+                <a href="https://news.ycombinator.com/submitlink?u={{ url }}&amp;t={{ title }}" rel="noopener">Hacker News</a></li>
+        </ul>
+    </div>
+{% endcomponent edition_closing %}
