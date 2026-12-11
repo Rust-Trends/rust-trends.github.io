@@ -20,6 +20,8 @@ The gap is old news for GitHub Actions [1][2], but the same pattern lives somewh
 
 > **Disclaimer:** This article came about while working with <a href="https://link.svix.com/rust-tre-01" target="_blank">Svix</a>, who also sponsors Rust Trends.
 
+{{<youtube id="v2KXkgPUhQY" thumb="/posts/signed-is-not-safe/video-thumbnail.webp" title="Signed Is Not Safe: What Your AI Agent Reads From a Webhook" />}}
+
 ## Agents read their webhooks
 
 A webhook used to land on a server that parsed some JSON and updated a row. Now it often wakes up an agent that reads it.
