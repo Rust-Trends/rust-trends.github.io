@@ -452,3 +452,16 @@
         </ul>
     </div>
 {% endcomponent edition_closing %}
+
+{#- YouTube video that loads nothing from YouTube until the reader clicks: a
+    self-hosted thumbnail linking to the video, swapped for a youtube-nocookie
+    iframe by js/youtube.js. Without JavaScript the link just opens YouTube.
+    In content: {{<youtube id="v2KXkgPUhQY" thumb="/posts/x/thumb.webp" title="..." />}} -#}
+{% component youtube(id, thumb, title) %}
+<a class="yt-lite" href="https://www.youtube.com/watch?v={{ id }}" data-id="{{ id }}" data-title="{{ title }}" target="_blank" rel="noopener">
+  <img src="{{ thumb }}" alt="Video: {{ title }}" width="960" height="540" loading="lazy" decoding="async">
+  <span class="yt-lite__play" aria-hidden="true"></span>
+  <span class="yt-lite__label">Watch on YouTube</span>
+</a>
+<script defer src="{{ get_url(path='js/youtube.js') }}"></script>
+{% endcomponent youtube %}
