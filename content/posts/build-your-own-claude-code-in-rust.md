@@ -12,7 +12,7 @@ toc_not_generate = true
 
 Building is still the best way to learn how things work. Are you also curious on how the coding agent of Claude Code works? The loop that calls the model and runs tools could be small enough to fit on the screen. The things surrounding it is where the effort goes.
 
-The last few weeks I worked through the CodeCrafters "Build your own Claude Code" challenge in Rust, with Claude Code itself as my coach. The challenge has **18 stages**: 6 base stages (talk to an LLM, tools, the agent loop, Write, Bash), a 7-stage Skills extension, and a 5-stage Language Server Protocol extension. I finished the first 13.
+The last few weeks I worked through the <a href="https://app.codecrafters.io/join/claude-code?via=Rust-Trends" target="_blank">CodeCrafters "Build your own Claude Code" challenge</a> in Rust, with Claude Code itself as my coach. The challenge has **18 stages**: 6 base stages (talk to an LLM, tools, the agent loop, Write, Bash), a 7-stage Skills extension, and a 5-stage Language Server Protocol extension. I finished the first 13.
 
 It is not a step by step tutorial, but more the Rust patterns that fitted well with this challenge, the bugs I hit, and the numbers I measured along the way, from a real agent talking to `anthropic/claude-haiku-4.5` through <a href="https://openrouter.ai/" target="_blank">OpenRouter</a>.
 
@@ -31,7 +31,7 @@ My 13 stages landed on **six commit days**. That makes this a good project for a
 
 Session 3 is the heavy one. Session 5 is a short one, so it is a good day to catch up.
 
-CodeCrafters makes new challenges free while they are in beta, you can check the challenge page for the current status. If you go for the paid challenges, you can get **40% off**. <a href="https://app.codecrafters.io/join?via=Rust-Trends" target="_blank">Join CodeCrafters through our referral link</a>. The earned commission helps me run Rust Trends, Thanks for that!
+The challenge is free while it is in beta. If you go for the paid challenges, you can get **40% off**. <a href="https://app.codecrafters.io/join?via=Rust-Trends" target="_blank">Join CodeCrafters through our referral link</a>. The earned commission helps me run Rust Trends, Thanks for that!
 
 Let's dive in.
 
@@ -56,7 +56,7 @@ That enum started with one variant and grew per stage. It evolved into a type le
 
 Writing it out shows the strength of it:
 
-```rust
+```text
 {"role": "user", "content": "hi"}                          → Message::User
 {"role": "tool", "tool_call_id": "abc", "content": "ok"}   → Message::Tool
 ```
@@ -65,7 +65,7 @@ I wrote probe tests against the response struct to determine how strict it shoul
 
 Three surprises:
 
-1. Double-encoded arguments. arguments is a string that contains JSON, so you parse twice: first the response, then that string into the specific tool's struct (say, ReadFileArgs { file_path: String }). The model writes that string, so it can be malformed. Handle that error rather than unwrapping.
+1. Double-encoded arguments. `arguments` is a string that contains JSON, so you parse twice: first the response, then that string into the specific tool's struct (say, `ReadArgs { file_path: String }`). The model writes that string, so it can be malformed. Handle that error rather than unwrapping.
 2. Round-tripping. The API is stateless, so you resend the history on every turn, including the assistant's tool calls. Serde silently ignores fields that your struct does not have. I had left out `"type": "function"` on tool calls, because I never used it. But the API requires that field when you send the call back, and Serde can only write what the struct holds. The fix is an enum with one variant: `default` fills it in when it is missing, and it is always serialized:
 ```rust
 #[derive(Default, Serialize, Deserialize)]
@@ -76,7 +76,7 @@ enum ToolType { #[default] Function }
 #[serde(rename = "type", default)]
 kind: ToolType,
 ```
-3. Compatibility gaps. The library expected the error code to be a string, but OpenRouter sent 401 as a number. Parsing the error failed, which hid the real problem (a bad API key). {:#} `anyhow` printed the underlying causes, which revealed it.
+3. Compatibility gaps. The library expected the error code to be a string, but OpenRouter sent 401 as a number. Parsing the error failed, which hid the real problem (a bad API key). `anyhow`'s `{:#}` printed the underlying causes, which revealed it.
 
 **Learning points:**
 
@@ -87,7 +87,7 @@ kind: ToolType,
 
 # Tools: a trait for the shape, an enum for the set
 
-Each tool is an arguments struct. The tool definition the model sees is a JSON schema. I generated it with <a href="https://crates.io/crates/schemars" target="_blank">schemars</a> from the same struct serde parses into, so the schema and the parser cannot drift.
+Each tool is an arguments struct. The tool definition the model sees is a JSON schema. I generated it with <a href="https://crates.io/crates/schemars" target="_blank">schemars</a> from the same struct Serde parses into, so the schema and the parser cannot drift.
 
 A side effect: **doc comments become the prompt.** The `///` line on the struct is the tool description the model reads.
 
@@ -124,11 +124,11 @@ For tests, I put the model behind a trait with `async fn complete(...)`. Async f
 
 Then the numbers. Every turn resends the whole history, so prompt tokens per turn grow linearly and total cost grows quadratically. A typical 3-turn task looked like this. I measured it when the agent only had the Read tool, so it starts at 594 tokens instead of the 740 above:
 
-| Turn | Messages sent | Prompt tokens  this call | Added | Latency | Running total|
+| Turn | Messages sent | Prompt tokens this call | Added | Latency | Running total |
 |---|---|---|---|---|---|
 | 1 | 1 | 594 | |883 ms | 594 |
-| 2 | 3 | 696 | +102 |1.24 s | 1290 |
-| 3 | 5 | 794 | +98 |905 ms | 2084 |
+| 2 | 3 | 696 | +102 |1.24 s | 1,290 |
+| 3 | 5 | 794 | +98 |905 ms | 2,084 |
 
 **3 turns cost 3.5x the prompt tokens of 1 turn (2,084 / 594).** That still looks almost linear, because the fixed 594 tokens dominate a short run. But at the same growth of about 100 tokens per turn, 20 turns would cost about 31,000 prompt tokens, or 52x. That is why real agents summarize old history (compacting) and why providers offer prompt caching, a discount on input they have already seen.
 
@@ -234,7 +234,7 @@ The full suite of 13 stages costs about **$0.03** in model usage per run on Haik
 
 The honest caveat: the tests check outcomes, and a capable model can reach an outcome by a path you did not intend. That happened three times in 13 stages. The tester is a great probe; your traces are what tell you whether you actually built the thing.
 
-The <a href="https://app.codecrafters.io/courses/claude-code/overview" target="_blank">Build your own Claude Code challenge</a> supports Rust and other languages. The five Language Server Protocol stages are what I have left, and they are my own project for this break. Don't forget to use the <a href="https://app.codecrafters.io/join?via=Rust-Trends" target="_blank">referral link</a> for 40% off.
+The <a href="https://app.codecrafters.io/join/claude-code?via=Rust-Trends" target="_blank">Build your own Claude Code challenge</a> supports Rust and other languages. The five Language Server Protocol stages are what I have left, and they are my own project for this break. Don't forget to use the <a href="https://app.codecrafters.io/join?via=Rust-Trends" target="_blank">referral link</a> for 40% off.
 
 **Learning points:**
 
