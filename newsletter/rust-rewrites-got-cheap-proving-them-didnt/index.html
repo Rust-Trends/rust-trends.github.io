@@ -1,0 +1,155 @@
+<!doctype html><html lang=en><head><meta charset=UTF-8><meta content="IE=edge" http-equiv=X-UA-Compatible><meta content="width=device-width,initial-scale=1.0" name=viewport><meta content=#ff6b35 name=theme-color><meta content=#ff6b35 name=msapplication-TileColor><meta content=yes name=apple-mobile-web-app-capable><meta content=black-translucent name=apple-mobile-web-app-status-bar-style><meta content=en name=language><meta content="Bob Peters" name=author><meta content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" name=robots><link href=//fonts.googleapis.com rel=dns-prefetch><title>89 - Rust Rewrites Got Cheap. Proving Them Didn't</title><meta content="89 - Rust Rewrites Got Cheap. Proving Them Didn't" property=og:title><meta content="About 70% less CPU per request and no downtime: how Anthropic proved its Rust API matched Python. Plus jemalloc for Tokio and webhook text for agents." property=og:description><meta content="About 70% less CPU per request and no downtime: how Anthropic proved its Rust API matched Python. Plus jemalloc for Tokio and webhook text for agents." name=description><link href=https://rust-trends.com/icon/favicon.ico rel=icon type=image/x-icon><link href=https://rust-trends.com/icon/favicon.ico rel=apple-touch-icon sizes=180x180><link href=https://rust-trends.com/icon/favicon.ico rel=apple-touch-icon sizes=152x152><link href=https://rust-trends.com/icon/favicon.ico rel=apple-touch-icon sizes=144x144><link href=https://rust-trends.com/icon/favicon.ico rel=apple-touch-icon sizes=120x120><link href=https://rust-trends.com/icon/favicon.ico rel=apple-touch-icon sizes=114x114><link href=https://rust-trends.com/icon/favicon.ico rel=apple-touch-icon sizes=76x76><link href=https://rust-trends.com/icon/favicon.ico rel=apple-touch-icon sizes=72x72><link href=https://rust-trends.com/icon/favicon.ico rel=apple-touch-icon sizes=60x60><link href=https://rust-trends.com/icon/favicon.ico rel=apple-touch-icon sizes=57x57><link href=https://rust-trends.com/icon/favicon.ico rel=apple-touch-icon><link crossorigin href=https://cdn.jsdelivr.net rel=preconnect><link onload="this.media='all'" href=https://cdn.jsdelivr.net/npm/jetbrains-mono@1.0.6/css/jetbrains-mono.min.css media=print rel=stylesheet><link onload="this.media='all'" href=https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@4.5.8/index.min.css media=print rel=stylesheet><noscript><link href=https://cdn.jsdelivr.net/npm/jetbrains-mono@1.0.6/css/jetbrains-mono.min.css rel=stylesheet> <link href=https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@4.5.8/index.min.css rel=stylesheet></noscript><link title="Rust Trends Newsletter" href=https://rust-trends.com/newsletter/rss.xml rel=alternate type=application/rss+xml><link title="Rust Trends (newsletter and posts)" href=https://rust-trends.com/rss.xml rel=alternate type=application/rss+xml><link href=https://rust-trends.com/newsletter/rust-rewrites-got-cheap-proving-them-didnt/ rel=canonical><meta content=summary_large_image name=twitter:card><meta content=@rust_trends name=twitter:site><meta content=@bob_peters name=twitter:creator><meta content="89 - Rust Rewrites Got Cheap. Proving Them Didn't" name=twitter:title><meta content="About 70% less CPU per request and no downtime: how Anthropic proved its Rust API matched Python. Plus jemalloc for Tokio and webhook text for agents." name=twitter:description><meta content=https://rust-trends.com/icon/favicon.ico property=og:image><meta content=https://rust-trends.com/icon/favicon.ico name=twitter:image><meta content=article property=og:type><meta content=https://rust-trends.com/newsletter/rust-rewrites-got-cheap-proving-them-didnt/ property=og:url><meta content="Rust Trends" property=og:site_name><meta content=2026-12-12 property=article:published_time><meta content=Newsletter property=article:section><meta content="Language Features" property=article:tag><meta content=Security property=article:tag><meta content="Rust in Production" property=article:tag><meta content=Rewrites property=article:tag><meta content=Performance property=article:tag><link href="https://rust-trends.com/main.css?h=0ee54821caf6a58fe0c5" media=screen rel=stylesheet><link href="https://rust-trends.com/site.css?h=cc1472dbbd699fdb043e" rel=stylesheet><link href="https://rust-trends.com/footer.css?h=a567562f91a6cf478eb1" rel=stylesheet><link href="https://rust-trends.com/signup.css?h=7195138b847823330dca" rel=stylesheet><script type=application/ld+json>
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Rust Trends",
+  "url": "https://rust-trends.com",
+  "logo": "https://rust-trends.com/icon/favicon.ico",
+  "description": "The premier newsletter and resource for Rust programming trends, tutorials, and ecosystem updates.",
+  "foundingDate": "2022",
+  "founder": {
+    "@type": "Person",
+    "name": "Bob Peters"
+  },
+  "sameAs": [
+    "https://www.linkedin.com/company/rust-trends","https://github.com/rust-trends/","/newsletter/rss.xml"
+  ],
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer support",
+    "url": "https://rust-trends.com/contact"
+  }
+}
+</script><script type=application/ld+json>
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Rust Trends",
+  "url": "https://rust-trends.com",
+  "description": "The premier newsletter and resource for Rust programming trends, tutorials, and ecosystem updates.",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://rust-trends.com/search?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Rust Trends",
+    "url": "https://rust-trends.com"
+  }
+}
+</script><script type=application/ld+json>
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "89 - Rust Rewrites Got Cheap. Proving Them Didn&#39;t",
+  "author": {
+    "@type": "Person",
+    "name": "Bob Peters",
+    "url": "https://rust-trends.com/about",
+    "sameAs": [
+      "https://www.linkedin.com/company/rust-trends",
+      "https://github.com/rust-trends/"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Rust Trends",
+    "url": "https://rust-trends.com",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://rust-trends.com/icon/favicon.ico"
+    }
+  },
+  "datePublished": "2026-12-12",
+  "dateModified": "2026-12-12",
+  "description": "About 70% less CPU per request and no downtime: how Anthropic proved its Rust API matched Python. Plus jemalloc for Tokio and webhook text for agents.",
+  "url": "https://rust-trends.com/newsletter/rust-rewrites-got-cheap-proving-them-didnt/",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://rust-trends.com/newsletter/rust-rewrites-got-cheap-proving-them-didnt/"
+  },
+  "keywords": ["Language Features","Security","Rust in Production","Rewrites","Performance"],
+  "articleSection": "Newsletter",
+  "inLanguage": "en-US"
+}
+</script><script type=application/ld+json>
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://rust-trends.com"
+    },
+    
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Newsletter",
+      "item": "https://rust-trends.com/newsletter"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "89 - Rust Rewrites Got Cheap. Proving Them Didn&#39;t",
+      "item": "https://rust-trends.com/newsletter/rust-rewrites-got-cheap-proving-them-didnt/"
+    }
+    
+  ]
+}
+</script><body><div class=content><header class=site-header><div class=main><a class=brand href=https://rust-trends.com>Rust Trends</a><div class=socials><a class=social href=https://www.linkedin.com/company/rust-trends rel=me> <img alt=linkedin src=/social_icons/linkedin.svg> </a><a class=social href=https://github.com/rust-trends/ rel=me> <img alt=github src=/social_icons/github.svg> </a><a class=social href=/newsletter/rss.xml rel=me> <img alt="RSS feed" src=/social_icons/rss.svg> </a></div></div><nav aria-label=Main class=site-nav><a class=on href=/newsletter/><span class=slash>/</span>newsletter</a><a href=/posts/><span class=slash>/</span>posts</a><a href=/faq/><span class=slash>/</span>faq</a><a href=/about/><span class=slash>/</span>about</a><a href=/sponsor/><span class=slash>/</span>sponsor</a><a href=/contact/><span class=slash>/</span>contact</a><a class=cta href=/signup/><span class=slash>/</span>sign up</a></nav></header><script type=application/ld+json>
+{
+  "@context": "https://schema.org",
+  "@type": "Newsletter",
+  "name": "89 - Rust Rewrites Got Cheap. Proving Them Didn&#39;t",
+  "description": "About 70% less CPU per request and no downtime: how Anthropic proved its Rust API matched Python. Plus jemalloc for Tokio and webhook text for agents.",
+  "url": "https://rust-trends.com/newsletter/rust-rewrites-got-cheap-proving-them-didnt/",
+  "datePublished": "2026-12-12",
+  "author": {
+    "@type": "Person",
+    "name": "Bob Peters",
+    "url": "https://rust-trends.com/about"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Rust Trends",
+    "url": "https://rust-trends.com"
+  },
+  "inLanguage": "en-US",
+  "isPartOf": {
+    "@type": "PeriodicalSeries",
+    "name": "Rust Trends Newsletter",
+    "description": "Weekly newsletter covering Rust programming trends, tutorials, and ecosystem updates"
+  }
+}
+</script><script type=application/ld+json>
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://rust-trends.com"
+    },
+    
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Newsletter",
+      "item": "https://rust-trends.com/newsletter"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "89 - Rust Rewrites Got Cheap. Proving Them Didn&#39;t",
+      "item": "https://rust-trends.com/newsletter/rust-rewrites-got-cheap-proving-them-didnt/"
+    }
+    
+  ]
+}
+</script><nav aria-label=Breadcrumb class=breadcrumb><ol class=breadcrumb-list><li class=breadcrumb-item><a href=https://rust-trends.com>Home</a><li class=breadcrumb-item><a href=https://rust-trends.com/newsletter>Newsletter</a><li class="breadcrumb-item current" aria-current=page>89 - Rust Rewrites Got Cheap. Proving Them Didn't</ol></nav><main><article><div class=title><h1 class=page-header>89 - Rust Rewrites Got Cheap. Proving Them Didn't<span class="primary-color dot">.</span></h1><div class=meta><span class=edition>Edition 89</span> · <time>2026-12-12</time></div></div><section class=body><p>Rewriting a service in Rust keeps getting cheaper, and Anthropic just showed where the cost went: proving the new code behaves like the old. Its Messages API now runs on Rust and uses about 70% less CPU per request. Circleback rewrote its search and Weavon rebuilt Pandoc, while ESLint's creator explains why his linter stays in JavaScript. Also in this issue: what your agent reads from a signed webhook.<table style="border-collapse:separate;margin:22px 0 4px" border=0 cellpadding=0 cellspacing=0 role=presentation width=100%><tr><td style="background:#fff5f0;border:1px solid #f4c9b6;border-radius:10px;padding:20px 22px"><div style="letter-spacing:.12em;text-transform:uppercase;color:#b2531f;margin:0 0 14px;font-family:Georgia,serif;font-size:11px;font-weight:700">Featured sponsor</div> <table border=0 cellpadding=0 cellspacing=0 role=presentation width=100%><tr><td style="padding:2px 16px 0 0" valign=top width=48><img alt=Svix height=48 src=https://github.com/svix.png style=border:0;border-radius:11px;display:block width=48><td style=color:#333;font-family:Georgia,serif;font-size:16px;line-height:1.6 valign=top><strong>Send webhooks without building the infrastructure.</strong> Svix is the enterprise-ready webhooks service, and its core is built in Rust. Retries, signature verification, fan-out, rate limiting, and observability arrive as an API you can drop in within minutes, so your team ships product instead of maintaining webhook plumbing. <a href=https://link.svix.com/rust-tre-01 style=color:#f74c00;font-weight:700 target=_blank>Start sending at svix.com →</a></table></table><h2 id=anthropic-moves-its-messages-api-to-rust>Anthropic Moves Its Messages API to Rust</h2><p>Anthropic has moved its Messages API, the main way customers and its own apps reach Claude, from Python to Rust. <a href=https://www.anthropic.com/research/migrating-api-to-rust target=_blank>Their write-up</a> reports about 70% less CPU per request and a median time to first token about 20% lower, without downtime.<p>They first rewrote only the slow part, the parser for model output, called from Python. That saved 8 to 10% of CPU, but each token now crossed between the two languages three times.<p>Writing the full port was the quick part. Claude produced a first version of the core request path in about a week. Proving it matched the Python service took months. In April the Rust version passed about 98% of its tests, yet only about a quarter of inputs matched on production traffic. One cause: Python escapes characters such as emoji when it writes JSON tool calls, and Rust wrote them as they were.<p>So production became the test. Each request ran through the model once and the reply was replayed to Rust, with every step compared on both sides. Each difference left a small record of where it happened and how big it was, never the text, and agents picked those up and proposed fixes. Engineers still reviewed every one. When an agent copied a tool description into a file just to make the prompts match, an engineer turned it down. Public traffic moved to Rust in September.<hr><h2 id=signed-is-not-safe-what-your-agent-reads-from-a-webhook>Signed Is Not Safe: What Your Agent Reads From a Webhook</h2><p>A webhook signature tells you who sent an event. It says nothing about who wrote the text inside it, and that text now often lands in an LLM prompt. In a piece made with our sponsor Svix, we read 79 open-source webhook handlers that feed a model. 64 verify the request, and 42 of those put free text from the event straight into the prompt. Only 2 keep it away from the model.<p>Rust's strict typing didn't help, because <code>body: String</code> is perfectly typed. The post shows an <code>Untrusted</code> newtype the compiler refuses to format into a prompt.<p>I wrote up the details in <a href=https://rust-trends.com/posts/signed-is-not-safe target=_blank>my full post on rust-trends.com</a>.<hr><h2 id=linear-types-assume-convergence>Linear Types Assume Convergence</h2><p>Rust's types are affine: once you move a value, you can't use it again. Linear types go one step further and require every value to be used, which would rule out leaked sockets and file descriptors. In <a href=https://blog.yoshuawuyts.com/linear-types-assume-convergence target=_blank>his latest post</a>, written after conversations with Jana (Hexcat), Yoshua Wuyts counts running a destructor as a use, so linear types can live with <code>Drop</code>.<p>The catch is divergence. <code>loop {}</code>, <code>process::exit</code> and a panic under <code>panic=abort</code> all skip destructors, and so does endless recursion. His answer is a <code>!div</code> effect for code the compiler can prove terminates, with linear values allowed only there. A weaker <code>!Forget</code> bound could come first. It would be enough for a futures-based <code>thread::scope</code>.<hr><h2 id=if-you-use-tokio-swap-the-default-allocator>If You Use Tokio, Swap the Default Allocator</h2><p>Matthew Pope's team runs a Tokio service where Ion (de)serialization was many times slower in production than in any local benchmark. Profiles from <a href=https://github.com/dial9-rs/dial9 target=_blank>dial9</a> pointed at malloc and free. In <a href=https://dial9-rs.github.io/blog/allocator-contention-in-a-tokio-service target=_blank>his guest post</a> he explains why. Memory allocated on one thread and freed on another makes glibc's allocator fight over locks, and Tokio's work-stealing scheduler moves values between threads without you asking.<p>Two lines with <code>#[global_allocator]</code> and tikv-jemallocator cut that time by more than half at the median and by about 40% at p99. In his synthetic test with 8 producer and 8 consumer threads, glibc managed 32 requests per second. jemalloc did 85 and mimalloc 81. Rayon or plain threads can hit the same wall.<hr><h2 id=snippets>Snippets</h2><ul><li><p><strong><a href=https://github.com/weavon/weavon target=_blank>Weavon: Pandoc as a single Rust binary</a></strong> A drop-in replacement for Pandoc 3.14 in one binary of about 9 MB, with a built-in PDF engine that needs no TeX. Version 0.3.0 matches 99.96% of Pandoc's test units.</p><li><p><strong><a href=https://circleback.ai/blog/moving-meeting-search-off-postgres-and-pgvector target=_blank>We moved 1.7 TB off pgvector to our own Rust search engine</a></strong> Circleback replaced unindexed pgvector scans with Orion, its own Rust engine that keeps the index in blob storage. The slowest searches took 20 to 40 seconds and now return in tens of milliseconds.</p><li><p><strong><a href=https://rustfoundation.org/media/rust-post-quantum-cryptography-and-you target=_blank>Rust, Post-Quantum Cryptography, and You</a></strong> After the NSA's advisory, the Rust Foundation lists where post-quantum support stands. If you set <code>default-features = false</code> on rustls, check that you didn't switch it off. I made <a href=https://rust-trends.com/pqc-audit-prompt/ target=_blank>prompt</a> for you to check your project.</p><li><p><strong><a href=https://blog.zortax.de/posts/benchmarking-gui-frameworks target=_blank>Benchmarking Rust GUI frameworks</a></strong> The author of A Critique of GPUI, from <a href=https://rust-trends.com/newsletter/rust-1-100-ships-the-never-type/ target=_blank>edition 87</a>, built a headless Wayland compositor to time nine GUI stacks from the outside. He works on zgui, one of the contenders, and says so.</p><li><p><strong><a href=https://github.com/eslint/eslint/discussions/21626 target=_blank>Why not rewrite ESLint in Rust?</a></strong> Rewriting to Rust is not always the answer. Nicholas C. Zakas explains why ESLint stays in JavaScript: a volunteer team, plugins written in JavaScript and V8 speedups still to find.</p></ul><hr><p class=edition-signoff>Cheers,<br>Bob Peters</section><div class=edition-closing id=next-edition><aside aria-label="Newsletter sign-up" class="signup-panel signup-panel--inline"><div class=signup-panel__pitch><p class=signup-panel__lead>Edition 90 is next. Get it in your inbox.<p>One email every two weeks with the Rust releases, crates and articles worth your time.<p class=signup-panel__small>Free, no spam, unsubscribe in one click. <a href=/newsletter/>Read past editions</a>.</div><div class=signup-panel__form><div id=f1><script async data-form=ebcbb0ae-09e5-11ee-91ef-e3f66f00cecb src=https://eomail6.com/form/ebcbb0ae-09e5-11ee-91ef-e3f66f00cecb.js></script></div></div></aside><ul class=edition-closing__links><li>Share this edition: <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Frust%2Dtrends%2Ecom%2Fnewsletter%2Frust%2Drewrites%2Dgot%2Dcheap%2Dproving%2Dthem%2Ddidnt%2F" rel=noopener>LinkedIn</a> <a href="https://bsky.app/intent/compose?text=89%20%2D%20Rust%20Rewrites%20Got%20Cheap%2E%20Proving%20Them%20Didn%27t%20https%3A%2F%2Frust%2Dtrends%2Ecom%2Fnewsletter%2Frust%2Drewrites%2Dgot%2Dcheap%2Dproving%2Dthem%2Ddidnt%2F" rel=noopener>Bluesky</a> <a href="https://www.reddit.com/r/rust/submit?url=https%3A%2F%2Frust%2Dtrends%2Ecom%2Fnewsletter%2Frust%2Drewrites%2Dgot%2Dcheap%2Dproving%2Dthem%2Ddidnt%2F&title=89%20%2D%20Rust%20Rewrites%20Got%20Cheap%2E%20Proving%20Them%20Didn%27t" rel=noopener>Reddit</a> <a href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Frust%2Dtrends%2Ecom%2Fnewsletter%2Frust%2Drewrites%2Dgot%2Dcheap%2Dproving%2Dthem%2Ddidnt%2F&t=89%20%2D%20Rust%20Rewrites%20Got%20Cheap%2E%20Proving%20Them%20Didn%27t" rel=noopener>Hacker News</a></ul></div><nav aria-labelledby=topic-links-title class=topic-links><h2 id=topic-links-title>Topics</h2><ul><li><a href=https://rust-trends.com/tags/language-features/>Language Features</a><li><a href=https://rust-trends.com/tags/security/>Security</a><li><a href=https://rust-trends.com/tags/rust-in-production/>Rust in Production</a><li><a href=https://rust-trends.com/tags/rewrites/>Rewrites</a><li><a href=https://rust-trends.com/tags/performance/>Performance</a></ul></nav></article></main></div><div class=footer><footer class=site-footer><div class=site-footer__inner><div class=site-footer__grid><div class=site-footer__signup><p class=site-footer__pitch>The Rust news that matters, <em>every two weeks</em>.<p class=site-footer__blurb>One email with the releases, crates and talks worth your time. No spam, unsubscribe in one click.</p><a class=site-footer__button href=/signup/>Subscribe</a><a class=site-footer__rss href=/newsletter/rss.xml>or use RSS</a></div><nav aria-label=Footer class=site-footer__nav><div class=site-footer__group><p class=site-footer__label>Newsletter<ul class=site-footer__links><li><a href=/newsletter/>All editions</a><li><a href=/signup/>Sign up</a><li><a href=/newsletter/rss.xml>RSS feed</a></ul></div><div class=site-footer__group><p class=site-footer__label>Explore<ul class=site-footer__links><li><a href=/posts/>Posts</a><li><a href=/linux-rust/>Rust in the Linux kernel</a><li><a href=/faq/>FAQ</a></ul></div><div class=site-footer__group><p class=site-footer__label>Rust Trends<ul class=site-footer__links><li><a href=/about/>About</a><li><a href=/sponsor/>Sponsor</a><li><a href=/contact/>Contact</a></ul></div></nav></div><div class=site-footer__legal><span>© 2022–2026 Rust Trends. Powered by Rust and <a href=https://www.getzola.org/ rel=noopener>Zola</a>.</span><span class=site-footer__social> <a href=https://www.linkedin.com/company/rust-trends rel=noopener>LinkedIn</a><a href=https://github.com/rust-trends/ rel=noopener>GitHub</a><a href=/newsletter/rss.xml>RSS</a> </span></div></div></footer></div>
