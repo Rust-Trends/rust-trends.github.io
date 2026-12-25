@@ -10,8 +10,6 @@ author = "Bob Peters"
 toc_not_generate = true
 +++
 
-<!-- TODO Bob: set the publish date above, and check while logged in that the challenge is still in beta (free). -->
-
 Building is still the best way to learn how things work. Are you also curious on how the coding agent of Claude Code works? The loop that calls the model and runs tools could be small enough to fit on the screen. The things surrounding it is where the effort goes.
 
 The last few weeks I worked through the CodeCrafters "Build your own Claude Code" challenge in Rust, with Claude Code itself as my coach. The challenge has **18 stages**: 6 base stages (talk to an LLM, tools, the agent loop, Write, Bash), a 7-stage Skills extension, and a 5-stage Language Server Protocol extension. I finished the first 13.
@@ -136,7 +134,7 @@ Then the numbers. Every turn resends the whole history, so prompt tokens per tur
 
 And where does the time go? With `tracing` spans I could split CPU time from waiting time. **The Rust code accounted for 0.1 to 0.5% of wall time.** The rest was network. The same 3-turn run usually took about 3 s, but ranged from **2.4 s to 11.4 s** across samples. Rust's advantage in an agent is correctness, not speed. Fewer turns and fewer tokens beat faster code.
 
-**Takeaways:**
+**Learning points:**
 
 - Put the LLM behind an `async fn` trait and test the loop with a scripted fake.
 - Return tool failures to the model instead of aborting.
@@ -174,7 +172,7 @@ The same root cause hid a second trap. `sleep 100 & echo started` returns immedi
 
 One more observation from the real tester run. Asked to "remove the old readme", the model ran `rm README_old.md` without hesitation. My agent executes whatever the model emits. That is why Claude Code asks for permission: **the tool loop is a page of code, while the permission model is the actual product.**
 
-**Takeaways:**
+**Learning points:**
 
 - `kill_on_drop` kills the child, not its children. Use `process_group(0)` and `killpg` on Unix.
 - Background processes keep pipes open; a timeout must kill the group, not just the shell.
@@ -192,7 +190,7 @@ Two footguns:
 
 It paid off later. A tool span with a cheap `output_bytes` field let me reconstruct a failing run without logging any tool output (more on that next). And a metric that looked wrong, `tool_us=682987` for a run with one tiny tool call, exposed a double-counting bug I would never have found by reading code.
 
-**Takeaways:**
+**Learning points:**
 
 - Add tracing before the loop; the first run of the loop then explains itself.
 - Never hold `span.enter()` across `.await`; use `#[instrument]` or `.instrument()`.
@@ -221,7 +219,7 @@ Some Rust from this part:
 
 Tracing showed the subagent's isolation with no extra code: `tool{name=Skill}:subagent{skill=quartz}:turn{n=1}:llm_call{messages=1}`. One message in, no parent conversation.
 
-**Takeaways:**
+**Learning points:**
 
 - A passing test with an agent can mean the model worked around a missing feature. Check turns and tool calls, not just the answer.
 - Context up front beats discovery: the right 150 tokens saved 5x in cost.
@@ -238,7 +236,7 @@ The honest caveat: the tests check outcomes, and a capable model can reach an ou
 
 The <a href="https://app.codecrafters.io/courses/claude-code/overview" target="_blank">Build your own Claude Code challenge</a> supports Rust and other languages. The five Language Server Protocol stages are what I have left, and they are my own project for this break. Don't forget to use the <a href="https://app.codecrafters.io/join?via=Rust-Trends" target="_blank">referral link</a> for 40% off.
 
-**Takeaways:**
+**Learning points:**
 
 - Run the tester before you write code; failure output is the best spec.
 - Use `--previous` as a regression suite when refactoring.
