@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-11T15:52:32Z",
+  "generated_at": "2026-12-25T06:08:08Z",
   "source": "https://github.com/torvalds/linux",
   "analyzer": {
     "name": "kernel-rust-stats",
@@ -11703,16 +11703,16 @@
       ]
     },
     {
-      "tag": "v7.4-rc2",
-      "version": "7.4-rc2",
-      "is_rc": true,
-      "date": "2026-11-09",
+      "tag": "v7.4",
+      "version": "7.4",
+      "is_rc": false,
+      "date": "2026-12-20",
       "loc": {
         "rust": {
           "files": 568,
-          "code": 132334,
-          "comments": 59877,
-          "blanks": 18311
+          "code": 132358,
+          "comments": 59882,
+          "blanks": 18314
         },
         "rust_by_area": {
           "core": {
@@ -11723,9 +11723,9 @@
           },
           "drivers": {
             "files": 129,
-            "code": 26445,
-            "comments": 6461,
-            "blanks": 4708
+            "code": 26469,
+            "comments": 6466,
+            "blanks": 4711
           },
           "samples": {
             "files": 19,
@@ -11747,23 +11747,23 @@
           }
         },
         "c": {
-          "files": 37763,
-          "code": 20131125,
-          "comments": 3005357,
-          "blanks": 3894757
+          "files": 37802,
+          "code": 20181076,
+          "comments": 3015450,
+          "blanks": 3903134
         },
         "h": {
-          "files": 27281,
-          "code": 8712204,
-          "comments": 1662001,
-          "blanks": 803941
+          "files": 27275,
+          "code": 8713094,
+          "comments": 1662390,
+          "blanks": 804012
         }
       },
-      "rust_share": 0.004567,
-      "rust_share_first_party": 0.002218,
+      "rust_share": 0.00456,
+      "rust_share_first_party": 0.002215,
       "items": {
-        "fn_free": 1773,
-        "fn_impl": 6077,
+        "fn_free": 1774,
+        "fn_impl": 6078,
         "fn_trait": 1113,
         "struct": 1131,
         "enum": 193,
@@ -11801,8 +11801,8 @@
           "parse_errors": 0
         },
         "drivers": {
-          "fn_free": 142,
-          "fn_impl": 1357,
+          "fn_free": 143,
+          "fn_impl": 1358,
           "fn_trait": 98,
           "struct": 381,
           "enum": 66,
@@ -12146,7 +12146,7 @@
           "path": "drivers/android/binder/",
           "area": "drivers",
           "files": 20,
-          "code": 7748
+          "code": 7772
         },
         {
           "id": "tyr",
@@ -12388,7 +12388,7 @@
       "path": "samples/rust/",
       "area": "samples",
       "first_tag": "v6.1",
-      "last_tag": "v7.4-rc2",
+      "last_tag": "v7.4",
       "latest_code": 1551
     },
     {
@@ -12397,7 +12397,7 @@
       "path": "drivers/net/phy/ax88796b_rust.rs",
       "area": "drivers",
       "first_tag": "v6.8",
-      "last_tag": "v7.4-rc2",
+      "last_tag": "v7.4",
       "latest_code": 93
     },
     {
@@ -12406,7 +12406,7 @@
       "path": "drivers/block/rnull/",
       "area": "drivers",
       "first_tag": "v6.11",
-      "last_tag": "v7.4-rc2",
+      "last_tag": "v7.4",
       "latest_code": 313
     },
     {
@@ -12415,7 +12415,7 @@
       "path": "drivers/gpu/drm/drm_panic_helper_qr.rs",
       "area": "drivers",
       "first_tag": "v6.12",
-      "last_tag": "v7.4-rc2",
+      "last_tag": "v7.4",
       "latest_code": 787
     },
     {
@@ -12424,7 +12424,7 @@
       "path": "mm/kasan/kasan_test_rust.rs",
       "area": "other",
       "first_tag": "v6.12",
-      "last_tag": "v7.4-rc2",
+      "last_tag": "v7.4",
       "latest_code": 12
     },
     {
@@ -12433,7 +12433,7 @@
       "path": "drivers/net/phy/qt2025.rs",
       "area": "drivers",
       "first_tag": "v6.12",
-      "last_tag": "v7.4-rc2",
+      "last_tag": "v7.4",
       "latest_code": 70
     },
     {
@@ -12442,7 +12442,7 @@
       "path": "drivers/gpu/nova-core/",
       "area": "drivers",
       "first_tag": "v6.15",
-      "last_tag": "v7.4-rc2",
+      "last_tag": "v7.4",
       "latest_code": 13168
     },
     {
@@ -12451,7 +12451,7 @@
       "path": "drivers/gpu/drm/nova/",
       "area": "drivers",
       "first_tag": "v6.16",
-      "last_tag": "v7.4-rc2",
+      "last_tag": "v7.4",
       "latest_code": 243
     },
     {
@@ -12460,7 +12460,7 @@
       "path": "drivers/cpufreq/rcpufreq_dt.rs",
       "area": "drivers",
       "first_tag": "v6.16",
-      "last_tag": "v7.4-rc2",
+      "last_tag": "v7.4",
       "latest_code": 163
     },
     {
@@ -12469,8 +12469,8 @@
       "path": "drivers/android/binder/",
       "area": "drivers",
       "first_tag": "v6.18",
-      "last_tag": "v7.4-rc2",
-      "latest_code": 7748
+      "last_tag": "v7.4",
+      "latest_code": 7772
     },
     {
       "id": "find-bit-benchmark",
@@ -12478,7 +12478,7 @@
       "path": "lib/find_bit_benchmark_rust.rs",
       "area": "other",
       "first_tag": "v6.18",
-      "last_tag": "v7.4-rc2",
+      "last_tag": "v7.4",
       "latest_code": 79
     },
     {
@@ -12487,7 +12487,7 @@
       "path": "drivers/gpu/drm/tyr/",
       "area": "drivers",
       "first_tag": "v6.18",
-      "last_tag": "v7.4-rc2",
+      "last_tag": "v7.4",
       "latest_code": 3585
     },
     {
@@ -12496,7 +12496,7 @@
       "path": "drivers/pwm/pwm_th1520.rs",
       "area": "drivers",
       "first_tag": "v6.19",
-      "last_tag": "v7.4-rc2",
+      "last_tag": "v7.4",
       "latest_code": 275
     }
   ],
@@ -12511,91 +12511,91 @@
       "name": "bindings",
       "kind": "first_party",
       "first_tag": "v6.1",
-      "last_tag": "v7.4-rc2"
+      "last_tag": "v7.4"
     },
     {
       "name": "compiler_builtins",
       "kind": "first_party",
       "first_tag": "v6.1",
-      "last_tag": "v7.4-rc2"
+      "last_tag": "v7.4"
     },
     {
       "name": "core",
       "kind": "toolchain",
       "first_tag": "v6.1",
-      "last_tag": "v7.4-rc2"
+      "last_tag": "v7.4"
     },
     {
       "name": "kernel",
       "kind": "first_party",
       "first_tag": "v6.1",
-      "last_tag": "v7.4-rc2"
+      "last_tag": "v7.4"
     },
     {
       "name": "macros",
       "kind": "first_party",
       "first_tag": "v6.1",
-      "last_tag": "v7.4-rc2"
+      "last_tag": "v7.4"
     },
     {
       "name": "build_error",
       "kind": "first_party",
       "first_tag": "v6.2",
-      "last_tag": "v7.4-rc2"
+      "last_tag": "v7.4"
     },
     {
       "name": "uapi",
       "kind": "first_party",
       "first_tag": "v6.4",
-      "last_tag": "v7.4-rc2"
+      "last_tag": "v7.4"
     },
     {
       "name": "ffi",
       "kind": "first_party",
       "first_tag": "v6.13",
-      "last_tag": "v7.4-rc2"
+      "last_tag": "v7.4"
     },
     {
       "name": "pin_init",
       "kind": "first_party",
       "first_tag": "v6.15",
-      "last_tag": "v7.4-rc2"
+      "last_tag": "v7.4"
     },
     {
       "name": "pin_init_internal",
       "kind": "first_party",
       "first_tag": "v6.15",
-      "last_tag": "v7.4-rc2"
+      "last_tag": "v7.4"
     },
     {
       "name": "proc_macro2",
       "kind": "vendored",
       "first_tag": "v6.19",
-      "last_tag": "v7.4-rc2"
+      "last_tag": "v7.4"
     },
     {
       "name": "quote",
       "kind": "vendored",
       "first_tag": "v6.19",
-      "last_tag": "v7.4-rc2"
+      "last_tag": "v7.4"
     },
     {
       "name": "syn",
       "kind": "vendored",
       "first_tag": "v6.19",
-      "last_tag": "v7.4-rc2"
+      "last_tag": "v7.4"
     },
     {
       "name": "zerocopy",
       "kind": "vendored",
       "first_tag": "v7.2",
-      "last_tag": "v7.4-rc2"
+      "last_tag": "v7.4"
     },
     {
       "name": "zerocopy_derive",
       "kind": "vendored",
       "first_tag": "v7.2",
-      "last_tag": "v7.4-rc2"
+      "last_tag": "v7.4"
     }
   ],
   "cross_checks": [
