@@ -1,0 +1,155 @@
+<!doctype html><html lang=en><head><meta charset=UTF-8><meta content="IE=edge" http-equiv=X-UA-Compatible><meta content="width=device-width,initial-scale=1.0" name=viewport><meta content=#ff6b35 name=theme-color><meta content=#ff6b35 name=msapplication-TileColor><meta content=yes name=apple-mobile-web-app-capable><meta content=black-translucent name=apple-mobile-web-app-status-bar-style><meta content=en name=language><meta content="Bob Peters" name=author><meta content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" name=robots><link href=//fonts.googleapis.com rel=dns-prefetch><title>88 - Jiff 1.0 Brings Sane Time Zones to Rust | Rust Trends</title><meta content="88 - Jiff 1.0 Brings Sane Time Zones to Rust" property=og:title><meta content="BurntSushi's datetime crate reaches 1.0 and plans to stay there. Plus why OTTO moved to Rust and Raph Levien's advice for the next 100 Rust GUIs." property=og:description><meta content="BurntSushi's datetime crate reaches 1.0 and plans to stay there. Plus why OTTO moved to Rust and Raph Levien's advice for the next 100 Rust GUIs." name=description><link href=https://rust-trends.com/icon/favicon.ico rel=icon type=image/x-icon><link href=https://rust-trends.com/icon/favicon.ico rel=apple-touch-icon sizes=180x180><link href=https://rust-trends.com/icon/favicon.ico rel=apple-touch-icon sizes=152x152><link href=https://rust-trends.com/icon/favicon.ico rel=apple-touch-icon sizes=144x144><link href=https://rust-trends.com/icon/favicon.ico rel=apple-touch-icon sizes=120x120><link href=https://rust-trends.com/icon/favicon.ico rel=apple-touch-icon sizes=114x114><link href=https://rust-trends.com/icon/favicon.ico rel=apple-touch-icon sizes=76x76><link href=https://rust-trends.com/icon/favicon.ico rel=apple-touch-icon sizes=72x72><link href=https://rust-trends.com/icon/favicon.ico rel=apple-touch-icon sizes=60x60><link href=https://rust-trends.com/icon/favicon.ico rel=apple-touch-icon sizes=57x57><link href=https://rust-trends.com/icon/favicon.ico rel=apple-touch-icon><link crossorigin href=https://cdn.jsdelivr.net rel=preconnect><link onload="this.media='all'" href=https://cdn.jsdelivr.net/npm/jetbrains-mono@1.0.6/css/jetbrains-mono.min.css media=print rel=stylesheet><link onload="this.media='all'" href=https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@4.5.8/index.min.css media=print rel=stylesheet><noscript><link href=https://cdn.jsdelivr.net/npm/jetbrains-mono@1.0.6/css/jetbrains-mono.min.css rel=stylesheet> <link href=https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@4.5.8/index.min.css rel=stylesheet></noscript><link title="Rust Trends Newsletter" href=https://rust-trends.com/newsletter/rss.xml rel=alternate type=application/rss+xml><link title="Rust Trends (newsletter and posts)" href=https://rust-trends.com/rss.xml rel=alternate type=application/rss+xml><link href=https://rust-trends.com/newsletter/jiff-1-0-brings-sane-time-zones-to-rust/ rel=canonical><meta content=summary_large_image name=twitter:card><meta content=@rust_trends name=twitter:site><meta content=@bob_peters name=twitter:creator><meta content="88 - Jiff 1.0 Brings Sane Time Zones to Rust" name=twitter:title><meta content="BurntSushi's datetime crate reaches 1.0 and plans to stay there. Plus why OTTO moved to Rust and Raph Levien's advice for the next 100 Rust GUIs." name=twitter:description><meta content=https://rust-trends.com/icon/favicon.ico property=og:image><meta content=https://rust-trends.com/icon/favicon.ico name=twitter:image><meta content=article property=og:type><meta content=https://rust-trends.com/newsletter/jiff-1-0-brings-sane-time-zones-to-rust/ property=og:url><meta content="Rust Trends" property=og:site_name><meta content=2026-11-28 property=article:published_time><meta content=Newsletter property=article:section><meta content="Language Features" property=article:tag><meta content=Security property=article:tag><meta content="Rust in Production" property=article:tag><meta content="Learning Rust" property=article:tag><meta content="GUI and Desktop" property=article:tag><link href="https://rust-trends.com/main.css?h=0ee54821caf6a58fe0c5" media=screen rel=stylesheet><link href="https://rust-trends.com/site.css?h=cc1472dbbd699fdb043e" rel=stylesheet><link href="https://rust-trends.com/footer.css?h=a567562f91a6cf478eb1" rel=stylesheet><link href="https://rust-trends.com/signup.css?h=7195138b847823330dca" rel=stylesheet><script type=application/ld+json>
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Rust Trends",
+  "url": "https://rust-trends.com",
+  "logo": "https://rust-trends.com/icon/favicon.ico",
+  "description": "The premier newsletter and resource for Rust programming trends, tutorials, and ecosystem updates.",
+  "foundingDate": "2022",
+  "founder": {
+    "@type": "Person",
+    "name": "Bob Peters"
+  },
+  "sameAs": [
+    "https://www.linkedin.com/company/rust-trends","https://github.com/rust-trends/","/newsletter/rss.xml"
+  ],
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer support",
+    "url": "https://rust-trends.com/contact"
+  }
+}
+</script><script type=application/ld+json>
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Rust Trends",
+  "url": "https://rust-trends.com",
+  "description": "The premier newsletter and resource for Rust programming trends, tutorials, and ecosystem updates.",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://rust-trends.com/search?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Rust Trends",
+    "url": "https://rust-trends.com"
+  }
+}
+</script><script type=application/ld+json>
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "88 - Jiff 1.0 Brings Sane Time Zones to Rust",
+  "author": {
+    "@type": "Person",
+    "name": "Bob Peters",
+    "url": "https://rust-trends.com/about",
+    "sameAs": [
+      "https://www.linkedin.com/company/rust-trends",
+      "https://github.com/rust-trends/"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Rust Trends",
+    "url": "https://rust-trends.com",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://rust-trends.com/icon/favicon.ico"
+    }
+  },
+  "datePublished": "2026-11-28",
+  "dateModified": "2026-11-28",
+  "description": "BurntSushi&#39;s datetime crate reaches 1.0 and plans to stay there. Plus why OTTO moved to Rust and Raph Levien&#39;s advice for the next 100 Rust GUIs.",
+  "url": "https://rust-trends.com/newsletter/jiff-1-0-brings-sane-time-zones-to-rust/",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://rust-trends.com/newsletter/jiff-1-0-brings-sane-time-zones-to-rust/"
+  },
+  "keywords": ["Language Features","Security","Rust in Production","Learning Rust","GUI and Desktop"],
+  "articleSection": "Newsletter",
+  "inLanguage": "en-US"
+}
+</script><script type=application/ld+json>
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://rust-trends.com"
+    },
+    
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Newsletter",
+      "item": "https://rust-trends.com/newsletter"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "88 - Jiff 1.0 Brings Sane Time Zones to Rust",
+      "item": "https://rust-trends.com/newsletter/jiff-1-0-brings-sane-time-zones-to-rust/"
+    }
+    
+  ]
+}
+</script><body><div class=content><header class=site-header><div class=main><a class=brand href=https://rust-trends.com>Rust Trends</a><div class=socials><a class=social href=https://www.linkedin.com/company/rust-trends rel=me> <img alt=linkedin src=/social_icons/linkedin.svg> </a><a class=social href=https://github.com/rust-trends/ rel=me> <img alt=github src=/social_icons/github.svg> </a><a class=social href=/newsletter/rss.xml rel=me> <img alt="RSS feed" src=/social_icons/rss.svg> </a></div></div><nav aria-label=Main class=site-nav><a class=on href=/newsletter/><span class=slash>/</span>newsletter</a><a href=/posts/><span class=slash>/</span>posts</a><a href=/faq/><span class=slash>/</span>faq</a><a href=/about/><span class=slash>/</span>about</a><a href=/sponsor/><span class=slash>/</span>sponsor</a><a href=/contact/><span class=slash>/</span>contact</a><a class=cta href=/signup/><span class=slash>/</span>sign up</a></nav></header><script type=application/ld+json>
+{
+  "@context": "https://schema.org",
+  "@type": "Newsletter",
+  "name": "88 - Jiff 1.0 Brings Sane Time Zones to Rust",
+  "description": "BurntSushi&#39;s datetime crate reaches 1.0 and plans to stay there. Plus why OTTO moved to Rust and Raph Levien&#39;s advice for the next 100 Rust GUIs.",
+  "url": "https://rust-trends.com/newsletter/jiff-1-0-brings-sane-time-zones-to-rust/",
+  "datePublished": "2026-11-28",
+  "author": {
+    "@type": "Person",
+    "name": "Bob Peters",
+    "url": "https://rust-trends.com/about"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Rust Trends",
+    "url": "https://rust-trends.com"
+  },
+  "inLanguage": "en-US",
+  "isPartOf": {
+    "@type": "PeriodicalSeries",
+    "name": "Rust Trends Newsletter",
+    "description": "Weekly newsletter covering Rust programming trends, tutorials, and ecosystem updates"
+  }
+}
+</script><script type=application/ld+json>
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://rust-trends.com"
+    },
+    
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Newsletter",
+      "item": "https://rust-trends.com/newsletter"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "88 - Jiff 1.0 Brings Sane Time Zones to Rust",
+      "item": "https://rust-trends.com/newsletter/jiff-1-0-brings-sane-time-zones-to-rust/"
+    }
+    
+  ]
+}
+</script><nav aria-label=Breadcrumb class=breadcrumb><ol class=breadcrumb-list><li class=breadcrumb-item><a href=https://rust-trends.com>Home</a><li class=breadcrumb-item><a href=https://rust-trends.com/newsletter>Newsletter</a><li class="breadcrumb-item current" aria-current=page>88 - Jiff 1.0 Brings Sane Time Zones to Rust</ol></nav><main><article><div class=title><h1 class=page-header>88 - Jiff 1.0 Brings Sane Time Zones to Rust<span class="primary-color dot">.</span></h1><div class=meta><span class=edition>Edition 88</span> · <time>2026-11-28</time></div></div><section class=body><p>Rust's foundations are settling, and that makes for a quieter kind of progress. Jiff reaches 1.0 with a promise to stay there. At OTTO, a developer who moved services from TypeScript and Kotlin calls Rust boring and means it as praise. And Raph Levien, looking at about 20 new GUI toolkits, says the base layers for text and accessibility are now solid enough to build on.<table style="border-collapse:separate;margin:22px 0 4px" border=0 cellpadding=0 cellspacing=0 role=presentation width=100%><tr><td style="background:#fff5f0;border:1px solid #f4c9b6;border-radius:10px;padding:20px 22px"><div style="letter-spacing:.12em;text-transform:uppercase;color:#b2531f;margin:0 0 14px;font-family:Georgia,serif;font-size:11px;font-weight:700">Featured sponsor</div> <table border=0 cellpadding=0 cellspacing=0 role=presentation width=100%><tr><td style="padding:2px 16px 0 0" valign=top width=48><img alt=Svix height=48 src=https://github.com/svix.png style=border:0;border-radius:11px;display:block width=48><td style=color:#333;font-family:Georgia,serif;font-size:16px;line-height:1.6 valign=top><strong>Send webhooks without building the infrastructure.</strong> Svix is the enterprise-ready webhooks service, and its core is built in Rust. Retries, signature verification, fan-out, rate limiting, and observability arrive as an API you can drop in within minutes, so your team ships product instead of maintaining webhook plumbing. <a href=https://link.svix.com/rust-tre-01 style=color:#f74c00;font-weight:700 target=_blank>Start sending at svix.com →</a></table></table><h2 id=jiff-1-0-puts-time-zones-front-and-center>Jiff 1.0 Puts Time Zones Front and Center</h2><p>Dates and times are notoriously hard to get right. <a href=https://burntsushi.net/jiff rel=external>Jiff 1.0 is out</a>, written by Andrew Gallant, better known as BurntSushi, the author of ripgrep, and his announcement doubles as a tour of the API.<p>Today most of us reach for the chrono crate, that may change. Jiff takes its own route and borrows heavily from JavaScript's Temporal API. Time zones sit at the center of the design, which makes daylight saving bugs hard to write.<ul><li><code>Span</code> stores each unit in its own field, so 2 hours and 120 minutes are distinct spans, and a month stays a month until you apply it to a date. Gallant calls it the preferred duration type, with <code>SignedDuration</code> for when a <code>Span</code> is too bulky or too slow<li>When a clock change skips or repeats a local time, Jiff defaults to the later time in a gap and the earlier one in a repeat. Ask for <code>earlier()</code> or <code>later()</code> to override, or <code>unambiguous()</code> to get an error instead<li>It parses and prints RFC 3339, RFC 9557 with the e.g. <code>[America/New_York]</code> zone name, and strptime/strftime-style formats</ul><p>The version number matters as much as the features. Unless a significant defect turns up in the API, Gallant plans to "commit to Jiff 1.0 indefinitely", so other libraries can safely expose Jiff types in their public APIs. uv, Cargo, Jujutsu and Nushell already run it in production, and AWS's LLRT runtime uses it as the basis for its Temporal implementation.<hr><h2 id=why-otto-chose-rust>Why OTTO Chose Rust</h2><p>These types of blog posts take you through a team's move to Rust and what works for them. They also point to good sources that help you make the transition or become a better developer. In <a href=https://corrode.dev/blog/otto-rust-interview target=_blank>Matthias Endler's interview</a>, Falk Woldmann Lu explains how OTTO, the German online retailer, moved TypeScript Lambdas and Kotlin/Spring services to Rust. Rust on Lambda has been officially supported since last year, as we covered in <a href=https://rust-trends.com/newsletter/experimental-to-enterprise-rust-production/ target=_blank>edition 72</a>.<p>On the first web service, P99 latency roughly halved and resource use dropped to a quarter. For learning, the team leaned on <a href=https://rustlings.rust-lang.org target=_blank>Rustlings</a>, 100 Exercises to Learn Rust and <a href=https://www.youtube.com/c/JonGjengset target=_blank>Jon Gjengset's videos</a>. His warning for everyone else: "FOMO is a bad reason to migrate."<hr><h2 id=how-to-bypass-rust-s-orphan-rule>How to Bypass Rust's Orphan Rule</h2><p>A nice write-up on a concept we all encounter sooner or later. Edmond Vong's <a href=https://edvong.com/bypass-orphan-rule target=_blank>guide to the orphan rule</a> starts with why <code>error[E0117]</code> exists. If two crates both implemented <code>ToJson</code> for <code>uuid::Uuid</code>, the compiler could not pick one. The usual answers are a feature flag per crate, or a newtype wrapper and a lot of <code>.0</code>.<p>His trick is a context parameter on the trait, <code>ToJson&lt;Ctx = ()></code>. Generic parameters count toward the orphan check, so a user can write <code>impl ToJson&lt;MyCtx> for uuid::Uuid</code> with a local <code>MyCtx</code>. Library authors should put <code>Ctx</code> first, because the check reads the parameters from left to right.<hr><h2 id=advice-for-the-next-100-rust-guis>Advice for the Next 100 Rust GUIs</h2><p>Four and a half years after his advice for the next dozen Rust GUIs, Raph Levien counts about 20 new toolkits and expects many more now that AI makes them cheaper to start. His <a href=https://linebender.org/blog/next-100-guis target=_blank>follow-up</a> sorts what is solved from what is still open.<p>Text layout has Parley and accessibility has AccessKit. Using the system compositor, which matters for video, is unsolved. He is blunt about immediate mode: it is "good at the first 90%, but it makes the second 90% harder." His closing advice is short. "Be bold. Now is the time."<hr><h2 id=snippets>Snippets</h2><ul><li><p><strong><a href=https://kerkour.com/rust-fast-cryptography target=_blank>Modern cryptography is fast, so you have no excuse for continuing to use C and Assembly</a></strong> Sylvain Kerkour argues that modern ciphers get their speed from better designs and hardware acceleration, so memory-safe code can keep up. His benchmarks put AEGIS-256X4 at about 29 GB/s per core.</p><li><p><strong><a href=https://blog.startifact.com/posts/how-rust-changed-me target=_blank>How Rust Changed Me As A Developer</a></strong> Rust is a language, and its structures/steer a bit how we think. Martijn Faassen shows it after six years of Rust: enums, ownership and letting types drive the design changed how he works.</p><li><p><strong><a href=https://kapteko.com/15-million-webservers target=_blank>15 million web servers on one VM</a></strong> How far can one VM with 10 GB of RAM and a single core go? Swapping the Linux network stack for the Rust TCP/IP library smoltcp took this experiment from 2.5 million web servers to 16 million.</p><li><p><strong><a href=https://www.harmonic.fun/news/aristotle-rust-verification target=_blank>Aristotle Expands into Rust</a></strong> Harmonic's AI prover Aristotle can now prove Rust code free of undefined behavior, even inside <code>unsafe</code> blocks. On Manifest, an open-source Solana order book, it found a rounding bug that has since been fixed.</p></ul><hr><p class=edition-signoff>Cheers,<br>Bob Peters</section><div class=edition-closing id=next-edition><aside aria-label="Newsletter sign-up" class="signup-panel signup-panel--inline"><div class=signup-panel__pitch><p class=signup-panel__lead>Get the next edition in your inbox.<p>One email every two weeks with the Rust releases, crates and articles worth your time.<p class=signup-panel__small>Free, no spam, unsubscribe in one click. <a href=/newsletter/>Read past editions</a>.</div><div class=signup-panel__form><div id=f1><script async data-form=ebcbb0ae-09e5-11ee-91ef-e3f66f00cecb src=https://eomail6.com/form/ebcbb0ae-09e5-11ee-91ef-e3f66f00cecb.js></script></div></div></aside><ul class=edition-closing__links><li>Share this edition: <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Frust%2Dtrends%2Ecom%2Fnewsletter%2Fjiff%2D1%2D0%2Dbrings%2Dsane%2Dtime%2Dzones%2Dto%2Drust%2F" rel=noopener>LinkedIn</a> <a href="https://bsky.app/intent/compose?text=88%20%2D%20Jiff%201%2E0%20Brings%20Sane%20Time%20Zones%20to%20Rust%20https%3A%2F%2Frust%2Dtrends%2Ecom%2Fnewsletter%2Fjiff%2D1%2D0%2Dbrings%2Dsane%2Dtime%2Dzones%2Dto%2Drust%2F" rel=noopener>Bluesky</a> <a href="https://www.reddit.com/r/rust/submit?url=https%3A%2F%2Frust%2Dtrends%2Ecom%2Fnewsletter%2Fjiff%2D1%2D0%2Dbrings%2Dsane%2Dtime%2Dzones%2Dto%2Drust%2F&title=88%20%2D%20Jiff%201%2E0%20Brings%20Sane%20Time%20Zones%20to%20Rust" rel=noopener>Reddit</a> <a href="https://news.ycombinator.com/submitlink?u=https%3A%2F%2Frust%2Dtrends%2Ecom%2Fnewsletter%2Fjiff%2D1%2D0%2Dbrings%2Dsane%2Dtime%2Dzones%2Dto%2Drust%2F&t=88%20%2D%20Jiff%201%2E0%20Brings%20Sane%20Time%20Zones%20to%20Rust" rel=noopener>Hacker News</a></ul></div><nav aria-labelledby=topic-links-title class=topic-links><h2 id=topic-links-title>Topics</h2><ul><li><a href=https://rust-trends.com/tags/language-features/>Language Features</a><li><a href=https://rust-trends.com/tags/security/>Security</a><li><a href=https://rust-trends.com/tags/rust-in-production/>Rust in Production</a><li><a href=https://rust-trends.com/tags/learning-rust/>Learning Rust</a><li><a href=https://rust-trends.com/tags/gui-and-desktop/>GUI and Desktop</a></ul></nav></article></main></div><div class=footer><footer class=site-footer><div class=site-footer__inner><div class=site-footer__grid><div class=site-footer__signup><p class=site-footer__pitch>The Rust news that matters, <em>every two weeks</em>.<p class=site-footer__blurb>One email with the releases, crates and talks worth your time. No spam, unsubscribe in one click.</p><a class=site-footer__button href=/signup/>Subscribe</a><a class=site-footer__rss href=/newsletter/rss.xml>or use RSS</a></div><nav aria-label=Footer class=site-footer__nav><div class=site-footer__group><p class=site-footer__label>Newsletter<ul class=site-footer__links><li><a href=/newsletter/>All editions</a><li><a href=/signup/>Sign up</a><li><a href=/newsletter/rss.xml>RSS feed</a></ul></div><div class=site-footer__group><p class=site-footer__label>Explore<ul class=site-footer__links><li><a href=/posts/>Posts</a><li><a href=/linux-rust/>Rust in the Linux kernel</a><li><a href=/faq/>FAQ</a></ul></div><div class=site-footer__group><p class=site-footer__label>Rust Trends<ul class=site-footer__links><li><a href=/about/>About</a><li><a href=/sponsor/>Sponsor</a><li><a href=/contact/>Contact</a></ul></div></nav></div><div class=site-footer__legal><span>© 2022–2026 Rust Trends. Powered by Rust and <a href=https://www.getzola.org/ rel=noopener>Zola</a>.</span><span class=site-footer__social> <a href=https://www.linkedin.com/company/rust-trends rel=noopener>LinkedIn</a><a href=https://github.com/rust-trends/ rel=noopener>GitHub</a><a href=/newsletter/rss.xml>RSS</a> </span></div></div></footer></div>
